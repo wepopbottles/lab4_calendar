@@ -41,7 +41,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         return SimpleDialog(
           title: const Text('Выберите год'),
           children: [
-            for (rm -rf .gitint year = currentYear - 10; year <= currentYear + 10; year++)
+            for (int year = currentYear - 10; year <= currentYear + 10; year++)
               SimpleDialogOption(
                 onPressed: () {
                   Navigator.pop(context, year);
