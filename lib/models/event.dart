@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 
-const categoryNames = ['Работа', 'Учёба', 'Личное', 'Другое'];
-const categoryColors = [
-  Colors.blue,
-  Colors.green,
-  Colors.orange,
-  Colors.purple,
-];
+enum EventCategory {
+  work('Работа', Colors.blue),
+  study('Учёба', Colors.green),
+  personal('Личное', Colors.orange),
+  other('Другое', Colors.purple);
+
+  const EventCategory(this.label, this.color);
+
+  final String label;
+  final MaterialColor color;
+}
 
 class Event {
   final int id;
@@ -14,7 +18,7 @@ class Event {
   DateTime date; 
   TimeOfDay startTime;
   TimeOfDay endTime;
-  int category; 
+  EventCategory category;
 
   Event({
     required this.id,
@@ -22,7 +26,7 @@ class Event {
     required this.date,
     required this.startTime,
     required this.endTime,
-    this.category = 0,
+    this.category = EventCategory.work,
   });
 
   int get startMinutes => startTime.hour * 60 + startTime.minute;
