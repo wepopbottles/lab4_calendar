@@ -1,18 +1,67 @@
-# lab4_calendar
+# Календарь событий
 
-A new Flutter project.
+> **Лабораторная работа по дисциплине «Рефакторинг программного обеспечения»**
 
-## Getting Started
+## Описание проекта
 
-This project is a starting point for a Flutter application.
+Flutter-приложение для просмотра календаря по месяцам и управления событиями. У события есть дата, время начала и окончания и категория. Цвет метки зависит от категории. События хранятся в памяти.
 
-A few resources to get you started if this is your first Flutter project:
+**Цель работы** — восстановить исходную архитектуру, выявить запахи кода и проверить поведение приложения до и после рефакторинга.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Диаграммы классов
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# lab4_calendar
+### Было
+
+Все восемь классов приложения показаны по первому коммиту `b289398`. В исходной модели категория события хранится как индекс списков названий и цветов.
+
+```mermaid
+classDiagram
+    direction TB
+    class EntryPoint["main()"]
+    class CalendarApp
+    class CalendarScreen
+    class CalendarScreenState["_CalendarScreenState"]
+    class CalendarState
+    class EventRepository
+    class Event
+    class EventFormScreen
+    class EventFormScreenState["_EventFormScreenState"]
+
+    EntryPoint ..> CalendarApp
+    CalendarApp ..> CalendarScreen
+    CalendarScreen ..> CalendarScreenState
+    CalendarScreenState *-- CalendarState
+    CalendarScreenState ..> EventRepository : события дня
+    CalendarState --> EventRepository
+    EventRepository --> Event
+    CalendarScreenState ..> EventFormScreen
+    EventFormScreen ..> EventFormScreenState
+    EventFormScreenState ..> Event : результат формы
+```
+
+Экран передаёт сохранённое событие в `CalendarState`, а состояние обновляет репозиторий и выбранную дату. При построении ячейки дня экран также читает события из репозитория через состояние.
+
+[Исходники диаграммы](https://github.com/wepopbottles/lab4_calendar/tree/b2893983d27d90bb0fae0b192f7fde23f12055ea/lib)
+
+## Инструкция по запуску
+
+### Требования
+
+- Flutter SDK с Dart 3.13.7 или совместимой версией Dart 3
+- Устройство, эмулятор или браузер из списка `flutter devices`
+
+### Запуск
+
+```bash
+git clone https://github.com/wepopbottles/lab4_calendar.git
+cd lab4_calendar
+flutter pub get
+flutter run
+```
+
+### Проверка
+
+```bash
+flutter test
+flutter analyze
+```
