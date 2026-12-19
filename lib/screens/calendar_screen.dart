@@ -260,7 +260,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final colors = Theme.of(context).colorScheme;
     final isSelected = isSameDay(date, state.selectedDate);
     final isToday = isSameDay(date, DateTime.now());
-    final events = state.repository.getByDate(date);
+    final events = state.eventsForDate(date);
 
     return InkWell(
       onTap: () {
