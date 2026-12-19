@@ -43,6 +43,43 @@ classDiagram
 
 [Исходники диаграммы](https://github.com/wepopbottles/lab4_calendar/tree/b2893983d27d90bb0fae0b192f7fde23f12055ea/lib)
 
+### Стало
+
+Диаграмма показывает все восемь классов приложения и перечисление `EventCategory` на коммите `cbc166a` из `final/refactored`.
+
+```mermaid
+classDiagram
+    direction TB
+    class EntryPoint["main()"]
+    class CalendarApp
+    class CalendarScreen
+    class CalendarScreenState["_CalendarScreenState"]
+    class CalendarState
+    class EventRepository
+    class Event
+    class EventCategory {
+        <<enumeration>>
+    }
+    class EventFormScreen
+    class EventFormScreenState["_EventFormScreenState"]
+
+    EntryPoint ..> CalendarApp
+    CalendarApp ..> CalendarScreen
+    CalendarScreen ..> CalendarScreenState
+    CalendarScreenState *-- CalendarState
+    CalendarState --> EventRepository
+    EventRepository --> Event
+    CalendarScreenState ..> EventFormScreen
+    EventFormScreen ..> EventFormScreenState
+    EventFormScreenState ..> Event
+    Event --> EventCategory
+    EventFormScreenState ..> EventCategory
+```
+
+Экран запрашивает события дня через `CalendarState.eventsForDate()`. Состояние делегирует запрос репозиторию, который хранит список событий в приватном поле. Название и цвет события задаёт `EventCategory`. Форма строит свои части отдельными методами и использует общий метод выбора времени начала и окончания.
+
+[Исходники итоговой системы](https://github.com/wepopbottles/lab4_calendar/tree/cbc166ad1b1828f1b0df077fadc2f0abc30b7b3c/lib)
+
 ## Инструкция по запуску
 
 ### Требования
