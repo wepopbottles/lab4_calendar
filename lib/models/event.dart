@@ -14,13 +14,13 @@ enum EventCategory {
 
 class Event {
   final int id;
-  String title;
-  DateTime date; 
-  TimeOfDay startTime;
-  TimeOfDay endTime;
-  EventCategory category;
+  final String title;
+  final DateTime date;
+  final TimeOfDay startTime;
+  final TimeOfDay endTime;
+  final EventCategory category;
 
-  Event({
+  const Event({
     required this.id,
     required this.title,
     required this.date,
