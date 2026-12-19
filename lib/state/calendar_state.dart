@@ -2,20 +2,20 @@ import '../models/event.dart';
 import '../repositories/event_repository.dart';
 
 class CalendarState {
-  final EventRepository repository;
+  final EventRepository _repository;
 
   late DateTime selectedDate; 
   late DateTime shownMonth; 
 
-  CalendarState(this.repository) {
+  CalendarState(this._repository) {
     final now = DateTime.now();
     selectedDate = DateTime(now.year, now.month, now.day);
     shownMonth = DateTime(now.year, now.month);
   }
 
-  List<Event> get selectedEvents {
-    return repository.getByDate(selectedDate);
-  }
+  List<Event> get selectedEvents => eventsForDate(selectedDate);
+
+  List<Event> eventsForDate(DateTime date) => _repository.getByDate(date);
 
   void selectDate(DateTime date) {
     selectedDate = date;
@@ -36,16 +36,16 @@ class CalendarState {
   }
 
   void addEvent(Event event) {
-    repository.add(event);
+    _repository.add(event);
     selectDate(event.date);
   }
 
   void updateEvent(Event event) {
-    repository.update(event);
+    _repository.update(event);
     selectDate(event.date);
   }
 
   void deleteEvent(int id) {
-    repository.delete(id);
+    _repository.delete(id);
   }
 }
