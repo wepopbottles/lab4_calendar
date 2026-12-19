@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../models/event.dart';
 
 class EventFormScreen extends StatefulWidget {
-  final Event? event; 
-  final DateTime date; 
+  final Event? event;
+  final DateTime date;
 
   const EventFormScreen({super.key, this.event, required this.date});
 
@@ -79,10 +79,8 @@ class _EventFormScreenState extends State<EventFormScreen> {
   }
 
   void saveEvent() {
-    
     if (!formKey.currentState!.validate()) return;
 
-   
     final start = startTime.hour * 60 + startTime.minute;
     final end = endTime.hour * 60 + endTime.minute;
     if (end <= start) {
@@ -120,73 +118,92 @@ class _EventFormScreenState extends State<EventFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            TextFormField(
-              controller: titleController,
-              decoration: const InputDecoration(
-                labelText: 'Название события',
-                border: OutlineInputBorder(),
-              ),
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Введите название события';
-                }
-                return null;
-              },
-            ),
-
+            _buildTitleField(),
             const SizedBox(height: 16),
-
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_today),
-              title: Text('Дата: ${formatDate(date)}'),
-              onTap: selectDate,
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.access_time),
-              title: Text('Начало: ${formatTime(startTime)}'),
-              onTap: selectStartTime,
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.access_time_filled),
-              title: Text('Окончание: ${formatTime(endTime)}'),
-              onTap: selectEndTime,
-            ),
-
+            _buildScheduleFields(),
             const SizedBox(height: 8),
-            const Text('Категория'),
-            const SizedBox(height: 8),
-
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final option in EventCategory.values)
-                  ChoiceChip(
-                    label: Text(option.label),
-                    selected: category == option,
-                    selectedColor: option.color.shade100,
-                    onSelected: (selected) {
-                      setState(() {
-                        category = option;
-                      });
-                    },
-                  ),
-              ],
-            ),
-
+            _buildCategoryPicker(),
             const SizedBox(height: 24),
-
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: saveEvent,
-                child: const Text('Сохранить'),
-              ),
-            ),
+            _buildSaveButton(),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildTitleField() {
+    return TextFormField(
+      controller: titleController,
+      decoration: const InputDecoration(
+        labelText: 'Название события',
+        border: OutlineInputBorder(),
+      ),
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return 'Введите название события';
+        }
+        return null;
+      },
+    );
+  }
+
+  Widget _buildScheduleFields() {
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.calendar_today),
+          title: Text('Дата: ${formatDate(date)}'),
+          onTap: selectDate,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.access_time),
+          title: Text('Начало: ${formatTime(startTime)}'),
+          onTap: selectStartTime,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.access_time_filled),
+          title: Text('Окончание: ${formatTime(endTime)}'),
+          onTap: selectEndTime,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCategoryPicker() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Категория'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final option in EventCategory.values)
+              ChoiceChip(
+                label: Text(option.label),
+                selected: category == option,
+                selectedColor: option.color.shade100,
+                onSelected: (selected) {
+                  setState(() {
+                    category = option;
+                  });
+                },
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSaveButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: saveEvent,
+        child: const Text('Сохранить'),
       ),
     );
   }
