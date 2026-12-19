@@ -58,29 +58,23 @@ class _EventFormScreenState extends State<EventFormScreen> {
     }
   }
 
-  Future<void> selectStartTime() async {
+  Future<void> selectStartTime() =>
+      _selectTime(startTime, (picked) => startTime = picked);
+
+  Future<void> selectEndTime() =>
+      _selectTime(endTime, (picked) => endTime = picked);
+
+  Future<void> _selectTime(
+    TimeOfDay initialTime,
+    ValueChanged<TimeOfDay> applyTime,
+  ) async {
     final picked = await showTimePicker(
       context: context,
-      initialTime: startTime,
+      initialTime: initialTime,
     );
 
-    if (picked != null) {
-      setState(() {
-        startTime = picked;
-      });
-    }
-  }
-
-  Future<void> selectEndTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: endTime,
-    );
-
-    if (picked != null) {
-      setState(() {
-        endTime = picked;
-      });
+    if (picked != null && mounted) {
+      setState(() => applyTime(picked));
     }
   }
 
