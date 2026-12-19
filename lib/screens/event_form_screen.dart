@@ -19,7 +19,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
   late DateTime date;
   TimeOfDay startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay endTime = const TimeOfDay(hour: 10, minute: 0);
-  int category = 0;
+  EventCategory category = EventCategory.work;
 
   @override
   void initState() {
@@ -168,14 +168,14 @@ class _EventFormScreenState extends State<EventFormScreen> {
             Wrap(
               spacing: 8,
               children: [
-                for (var i = 0; i < categoryNames.length; i++)
+                for (final option in EventCategory.values)
                   ChoiceChip(
-                    label: Text(categoryNames[i]),
-                    selected: category == i,
-                    selectedColor: categoryColors[i].shade100,
+                    label: Text(option.label),
+                    selected: category == option,
+                    selectedColor: option.color.shade100,
                     onSelected: (selected) {
                       setState(() {
-                        category = i;
+                        category = option;
                       });
                     },
                   ),

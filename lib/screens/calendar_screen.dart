@@ -41,7 +41,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         return SimpleDialog(
           title: const Text('Выберите год'),
           children: [
-            for (rm -rf .gitint year = currentYear - 10; year <= currentYear + 10; year++)
+            for (int year = currentYear - 10; year <= currentYear + 10; year++)
               SimpleDialogOption(
                 onPressed: () {
                   Navigator.pop(context, year);
@@ -295,7 +295,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     height: 7,
                     margin: const EdgeInsets.symmetric(horizontal: 1),
                     decoration: BoxDecoration(
-                      color: categoryColors[event.category],
+                      color: event.category.color,
                       shape: BoxShape.circle,
                       border: isSelected
                           ? Border.all(color: Colors.white)
@@ -317,12 +317,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
         leading: Icon(
           Icons.circle,
           size: 16,
-          color: categoryColors[event.category],
+          color: event.category.color,
         ),
         title: Text(event.title),
         subtitle: Text(
           '${formatTime(event.startTime)} – ${formatTime(event.endTime)}'
-          ' · ${categoryNames[event.category]}',
+          ' · ${event.category.label}',
         ),
         onTap: () => openForm(event),
         trailing: IconButton(
