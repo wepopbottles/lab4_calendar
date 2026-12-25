@@ -45,7 +45,7 @@ classDiagram
 
 ### Стало
 
-Диаграмма показывает все восемь классов приложения и перечисление `EventCategory` на коммите `cce4ab9` из `final/refactored`.
+Диаграмма показывает все восемь классов приложения и перечисление `EventCategory` на коммите `8387d51` из `final/refactored`.
 
 ```mermaid
 classDiagram
@@ -54,7 +54,12 @@ classDiagram
     class CalendarApp
     class CalendarScreen
     class CalendarScreenState["_CalendarScreenState"]
-    class CalendarState
+    class CalendarState {
+        -DateTime _selectedDate
+        -DateTime _shownMonth
+        +get selectedDate
+        +get shownMonth
+    }
     class EventRepository
     class Event {
         <<immutable>>
@@ -78,9 +83,11 @@ classDiagram
     EventFormScreenState ..> EventCategory
 ```
 
+`CalendarState` хранит выбранную дату и отображаемый месяц в приватных полях `_selectedDate` и `_shownMonth`. Экран читает значения через геттеры `selectedDate` и `shownMonth`, а при выборе месяца или года вызывает `selectDate()`.
+
 Экран запрашивает события дня через `CalendarState.eventsForDate()`. Состояние делегирует запрос репозиторию, который хранит список событий в приватном поле. Поля `Event` неизменяемы. При редактировании форма создаёт новый экземпляр, а репозиторий заменяет запись с тем же ID. Название и цвет события задаёт `EventCategory`. Форма строит свои части отдельными методами и использует общий метод выбора времени начала и окончания.
 
-[Исходники итоговой системы](https://github.com/wepopbottles/lab4_calendar/tree/cce4ab94161d4d5a768609ad3bc203e456957436/lib)
+[Исходники итоговой системы](https://github.com/wepopbottles/lab4_calendar/tree/8387d51e7a2d031451390351eb6a846a75e6cd62/lib)
 
 ## Инструкция по запуску
 
