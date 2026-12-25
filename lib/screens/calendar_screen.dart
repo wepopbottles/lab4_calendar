@@ -56,9 +56,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     if (selectedYear == null) return;
 
     setState(() {
-      state.shownMonth = DateTime(selectedYear, state.shownMonth.month);
-
-      state.selectDate(state.shownMonth);
+      state.selectDate(DateTime(selectedYear, state.shownMonth.month));
     });
   }
 
@@ -84,9 +82,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     if (selectedMonth == null) return;
 
     setState(() {
-      state.shownMonth = DateTime(state.shownMonth.year, selectedMonth);
-
-      state.selectDate(state.shownMonth);
+      state.selectDate(DateTime(state.shownMonth.year, selectedMonth));
     });
   }
 

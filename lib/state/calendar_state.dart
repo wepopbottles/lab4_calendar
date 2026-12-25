@@ -4,34 +4,36 @@ import '../repositories/event_repository.dart';
 class CalendarState {
   final EventRepository _repository;
 
-  late DateTime selectedDate; 
-  late DateTime shownMonth; 
+  late DateTime _selectedDate;
+  late DateTime _shownMonth;
+
+  DateTime get selectedDate => _selectedDate;
+  DateTime get shownMonth => _shownMonth;
 
   CalendarState(this._repository) {
     final now = DateTime.now();
-    selectedDate = DateTime(now.year, now.month, now.day);
-    shownMonth = DateTime(now.year, now.month);
+    _selectedDate = DateTime(now.year, now.month, now.day);
+    _shownMonth = DateTime(now.year, now.month);
   }
 
-  List<Event> get selectedEvents => eventsForDate(selectedDate);
+  List<Event> get selectedEvents => eventsForDate(_selectedDate);
 
   List<Event> eventsForDate(DateTime date) => _repository.getByDate(date);
 
   void selectDate(DateTime date) {
-    selectedDate = date;
-    shownMonth = DateTime(date.year, date.month);
+    _selectedDate = date;
+    _shownMonth = DateTime(date.year, date.month);
   }
 
   void changeMonth(int step) {
-    
-    shownMonth = DateTime(shownMonth.year, shownMonth.month + step);
+    _shownMonth = DateTime(_shownMonth.year, _shownMonth.month + step);
 
     final now = DateTime.now();
-    
-    if (shownMonth.year == now.year && shownMonth.month == now.month) {
-      selectedDate = DateTime(now.year, now.month, now.day);
+
+    if (_shownMonth.year == now.year && _shownMonth.month == now.month) {
+      _selectedDate = DateTime(now.year, now.month, now.day);
     } else {
-      selectedDate = shownMonth;
+      _selectedDate = _shownMonth;
     }
   }
 
